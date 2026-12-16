@@ -63680,6 +63680,81 @@ BASE_HTML = """
   .assistant-launcher-wrap span { display: inline !important; }
   .assistant-slot.is-open .assistant-launcher-wrap { display: none !important; }
 }
+
+
+/* ============ RESPONSIVE AI CHAT DOCK — CONSISTENT LAPTOP HEIGHT ============
+   Desktop previously split the remaining viewport height between the sidebar
+   and the assistant. On shorter laptop screens this compressed the chat panel.
+   Keep the navigation at its natural height and give the open assistant a
+   predictable viewport-aware height, matching the balanced reference layout.
+   Mobile/tablet overlay rules (<= 820px) are intentionally unchanged. */
+@media (min-width: 821px) {
+  .sidebar-shell {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    position: relative !important;
+    top: auto !important;
+    align-self: start !important;
+  }
+
+  .sidebar-panel {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  /* Closed state stays compact; opening the assistant expands to the same
+     comfortable height on different laptop resolutions and scaling settings. */
+  .assistant-slot {
+    flex: 0 0 66px !important;
+    height: 66px !important;
+    min-height: 66px !important;
+    max-height: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    align-items: stretch !important;
+    justify-content: stretch !important;
+  }
+
+  .assistant-slot:not(.is-open) .assistant-launcher-wrap {
+    min-height: 66px !important;
+    height: 66px !important;
+    flex: 1 1 auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 6px !important;
+  }
+
+  .assistant-slot.is-open {
+    flex: 0 0 clamp(340px, 42vh, 390px) !important;
+    height: clamp(340px, 42vh, 390px) !important;
+    min-height: 340px !important;
+    max-height: 390px !important;
+    width: 100% !important;
+    overflow: visible !important;
+  }
+
+  .assistant-slot.is-open .assistant-panel,
+  .assistant-panel:not([hidden]) {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: 100% !important;
+    margin: 0 !important;
+  }
+
+  .assistant-slot.is-open .assistant-launcher-wrap {
+    display: none !important;
+  }
+}
+
   </style>
 </head>
 <body>
